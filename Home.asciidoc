@@ -1,0 +1,26 @@
+# Building-FreeBSD-kernel-in-Linux
+
+
+Thanks to Alex Richardson, the FreeBSD project has added support to build the kernel on MACOS and Linux.
+Below is a quick and dirty method to build the FreeBSD kernel in Ubuntu20.04 for amd64
+
+==== 1. Get the full repository from github ====
+[source,bash]
+----
+$ git clone https://github.com/freebsd/freebsd-src.git
+$ cd freebsd-src
+----
+ 
+==== 2. Install required build packages ====
+[source,bash]
+----
+ $ sudo apt install bmake libarchive-dev libbz2-dev clang lld
+----
+
+==== 3. Create the a local build directory, prepare build tools, and build the kernel. Tested for llvm-10, should work on the latest and greatest. ==== 
+[source,bash]
+----
+ $ mkdir build_kernel
+ $ MAKEOBJDIRPREFIX=$PWD/build_kernel tools/build/make.py --cross-bindir=/usr/lib/llvm-10/bin kernel-toolchain KERNCONF=GENERIC NO_MODULES=yes  -j4 TARGET=amd64 TARGET_ARCH=amd64  -DWITHOUT_WERROR
+ $ MAKEOBJDIRPREFIX=$PWD/build_kernel tools/build/make.py --cross-bindir=/usr/lib/llvm-10/bin buildkernel KERNCONF=GENERIC NO_MODULES=yes  -j4 TARGET=amd64 TARGET_ARCH=amd64  -DWITHOUT_WERROR
+----
