@@ -1,5 +1,3 @@
-# Building-FreeBSD-kernel-in-Linux
-
 
 Thanks to Alex Richardson, the FreeBSD project has added support to build the kernel on MACOS and Linux.
 Below is a quick and dirty method to build the FreeBSD kernel in Ubuntu20.04 for amd64
